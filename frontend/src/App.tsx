@@ -3,7 +3,6 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { AudioPlayer } from './components/AudioPlayer';
 import { HomePage } from './pages/HomePage';
 import { useLiveUpdates } from './hooks/useLiveUpdates';
 import { Radio } from 'lucide-react';
@@ -12,13 +11,7 @@ import { Radio } from 'lucide-react';
 const FixturesPage = lazy(() => import('./pages/FixturesPage').then(m => ({ default: m.FixturesPage })));
 const ResultsPage = lazy(() => import('./pages/ResultsPage').then(m => ({ default: m.ResultsPage })));
 const StandingsPage = lazy(() => import('./pages/StandingsPage').then(m => ({ default: m.StandingsPage })));
-const TeamsPage = lazy(() => import('./pages/TeamsPage').then(m => ({ default: m.TeamsPage })));
-const TeamDetailPage = lazy(() => import('./pages/TeamDetailPage').then(m => ({ default: m.TeamDetailPage })));
-const BracketPage = lazy(() => import('./pages/BracketPage').then(m => ({ default: m.BracketPage })));
-const RulesPage = lazy(() => import('./pages/RulesPage').then(m => ({ default: m.RulesPage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then(m => ({ default: m.AdminPage })));
-const LivePage = lazy(() => import('./pages/LivePage').then(m => ({ default: m.LivePage })));
-const HallOfFamePage = lazy(() => import('./pages/HallOfFamePage').then(m => ({ default: m.HallOfFamePage })));
 
 const PageFallback: React.FC = () => (
   <div className="min-h-[60vh] flex items-center justify-center">
@@ -77,24 +70,13 @@ export const App: React.FC = () => {
                 <Route path="/fixtures" element={<FixturesPage />} />
                 <Route path="/results" element={<ResultsPage />} />
                 <Route path="/standings" element={<StandingsPage />} />
-                <Route path="/teams" element={<TeamsPage />} />
-                <Route path="/teams/:id" element={<TeamDetailPage />} />
-                <Route path="/bracket" element={<BracketPage />} />
-                <Route path="/knockout" element={<BracketPage />} />
-                <Route path="/live" element={<LivePage />} />
-                <Route path="/rules" element={<RulesPage />} />
                 <Route path="/admin" element={<AdminPage />} />
-                <Route path="/hall-of-fame" element={<HallOfFamePage />} />
-                <Route path="/legends" element={<Navigate to="/hall-of-fame" replace />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>
           </main>
 
           <Footer />
-
-          {/* Official Tournament Anthem Player */}
-          <AudioPlayer />
         </div>
       </BrowserRouter>
     </ThemeProvider>

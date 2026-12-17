@@ -85,13 +85,6 @@ export const HomePage: React.FC = () => {
               <span>ENTER THE CHAMPIONSHIP</span>
               <ArrowRight className="w-5 h-5" />
             </a>
-            <Link
-              to="/hall-of-fame"
-              className="px-6 py-3 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 border border-amber-400/40 text-amber-300 font-display text-lg tracking-wider transition-all flex items-center space-x-2 shadow-lg"
-            >
-              <Star className="w-4 h-4 text-amber-400" />
-              <span>HALL OF FAME</span>
-            </Link>
           </div>
         </div>
       </section>
@@ -207,13 +200,7 @@ export const HomePage: React.FC = () => {
               to="/standings"
               className="px-6 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-white/20 text-white font-display text-lg tracking-wider transition-all flex items-center space-x-2"
             >
-              <span>GROUP STANDINGS</span>
-            </Link>
-            <Link
-              to="/bracket"
-              className="px-6 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-amber-400/40 text-amber-300 font-display text-lg tracking-wider transition-all flex items-center space-x-2"
-            >
-              <span>KNOCKOUT PLAYOFFS</span>
+              <span>TEAM RANKINGS</span>
             </Link>
           </div>
         </section>
@@ -368,18 +355,6 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
           </div>
-
-          {/* Callout: Explore Full 400+ Player Hall of Fame */}
-          <div className="mt-12 flex justify-center">
-            <Link
-              to="/hall-of-fame"
-              className="inline-flex items-center space-x-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-300 text-black font-display text-xl tracking-wider transition-all shadow-[0_0_35px_rgba(212,175,55,0.4)] group"
-            >
-              <Award className="w-6 h-6 text-black group-hover:rotate-12 transition-transform" />
-              <span>EXPLORE ALL 400+ TITANS IN THE FOOTBALL HALL OF FAME</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
         </section>
 
         {/* Prize Pool Section */}
@@ -492,13 +467,13 @@ export const HomePage: React.FC = () => {
                 EXPLORE CHAMPIONSHIP
               </h2>
               <p className="text-xs sm:text-sm font-mono text-neutral-400 max-w-xl mt-1">
-                Access official competition portals: 15-group standings, comprehensive fixtures, match reports, and the live knockout arena.
+                Access official competition portals: overall team rankings, comprehensive fixtures, and match reports.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Hub 1: Group Standings */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Hub 1: Team Rankings */}
             <Link
               to="/standings"
               className="group relative p-6 rounded-2xl bg-gradient-to-b from-[#080c14] to-[#04060B] border border-white/10 hover:border-amber-400/60 transition-all duration-300 flex flex-col justify-between shadow-lg"
@@ -509,18 +484,18 @@ export const HomePage: React.FC = () => {
                     <BarChart3 className="w-6 h-6" />
                   </div>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950/40 text-amber-300 border border-amber-400/40 uppercase tracking-widest">
-                    15 GROUPS
+                    RANKINGS
                   </span>
                 </div>
                 <h3 className="font-display text-2xl text-white tracking-wide group-hover:text-amber-300 transition-colors">
-                  GROUP STANDINGS
+                  TEAM RANKINGS
                 </h3>
                 <p className="text-xs font-mono text-neutral-400 mt-2 leading-relaxed">
-                  Official points tables, goal differences, head-to-head records, and top-2 qualification cutoffs for Groups A through O.
+                  Unified tournament rankings ordered by total points, goal difference, goals scored, and wins across all competing teams.
                 </p>
               </div>
               <div className="mt-6 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-amber-400 group-hover:text-white transition-colors">
-                <span>VIEW STANDINGS</span>
+                <span>VIEW RANKINGS</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
@@ -548,33 +523,6 @@ export const HomePage: React.FC = () => {
               </div>
               <div className="mt-6 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-rose-400 group-hover:text-white transition-colors">
                 <span>VIEW FIXTURES</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
-
-            {/* Hub 3: Knockout Bracket */}
-            <Link
-              to="/bracket"
-              className="group relative p-6 rounded-2xl bg-gradient-to-b from-[#081018] to-[#04060B] border border-white/10 hover:border-sky-400/60 transition-all duration-300 flex flex-col justify-between shadow-lg"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-sky-950/40 border border-sky-400/40 flex items-center justify-center text-sky-400 group-hover:scale-110 transition-transform">
-                    <Trophy className="w-6 h-6" />
-                  </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-950/40 text-sky-300 border border-sky-400/40 uppercase tracking-widest">
-                    PLAYOFFS
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl text-white tracking-wide group-hover:text-sky-300 transition-colors">
-                  KNOCKOUT ARENA
-                </h3>
-                <p className="text-xs font-mono text-neutral-400 mt-2 leading-relaxed">
-                  The complete 30-team championship knockout bracket and the interactive Ceremonial Draw Desk.
-                </p>
-              </div>
-              <div className="mt-6 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-sky-400 group-hover:text-white transition-colors">
-                <span>VIEW KNOCKOUT</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
@@ -606,15 +554,6 @@ export const HomePage: React.FC = () => {
               Inspired by the dedication and ruthless standards of the retiring legends, every Minaram Cup
               contender is forged under high-voltage campus competition.
             </p>
-            <div className="mt-6">
-              <Link
-                to="/rules"
-                className="inline-flex items-center space-x-2 text-sm font-mono uppercase tracking-widest text-amber-400 hover:text-white transition-colors"
-              >
-                <span>Read the Competition Rulebook</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
           </div>
         </section>
 

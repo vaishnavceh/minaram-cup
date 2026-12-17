@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Radio, Trophy, Calendar, Users, BarChart3, GitFork, Shield, Tv, Sparkles, Laptop, Award } from 'lucide-react';
+import { Menu, X, Radio, Trophy, Calendar, BarChart3, Laptop, Sparkles } from 'lucide-react';
 import { api } from '../api';
 import { useLiveUpdates } from '../hooks/useLiveUpdates';
 
@@ -10,7 +10,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ isLiveConnected }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isStreamLive, setIsStreamLive] = useState(false);
   const [syncInfo, setSyncInfo] = useState<{ last_sync_time: string; last_sync_status: string }>({
     last_sync_time: '2026-11-16 17:02:13',
     last_sync_status: 'SUCCESS',
@@ -30,32 +29,18 @@ export const Navbar: React.FC<NavbarProps> = ({ isLiveConnected }) => {
       .catch(() => {});
   };
 
-  // Check initial livestream and sync status
+  // Check initial sync status
   useEffect(() => {
-    let isMounted = true;
-    api.getLiveStream()
-      .then((data) => {
-        if (isMounted) {
-          setIsStreamLive(Boolean(data && data.is_active && data.status === 'Live'));
-        }
-      })
-      .catch(() => {});
-
     fetchSyncStatus();
     const interval = setInterval(fetchSyncStatus, 25000);
     return () => {
-      isMounted = false;
       clearInterval(interval);
     };
   }, []);
 
-  // Listen to live stream and cloud sync updates via SSE
+  // Listen to cloud sync updates via SSE
   useLiveUpdates((evt) => {
     const evType = evt.event || (evt as any).type;
-    if (evType === 'live_stream_updated') {
-      const data = evt.data || {};
-      setIsStreamLive(Boolean(data.is_active && data.status === 'Live'));
-    }
     if (['cloud_sync', 'standings_updated', 'fixtures_updated', 'match_updated', 'knockout_updated'].includes(evType)) {
       fetchSyncStatus();
     }
@@ -89,11 +74,6 @@ export const Navbar: React.FC<NavbarProps> = ({ isLiveConnected }) => {
     { name: 'FIXTURES', path: '/fixtures', icon: Calendar },
     { name: 'RESULTS', path: '/results', icon: BarChart3 },
     { name: 'STANDINGS', path: '/standings', icon: BarChart3 },
-    { name: 'BRACKET', path: '/bracket', icon: GitFork },
-    { name: 'TEAMS', path: '/teams', icon: Users },
-    { name: 'LIVE', path: '/live', icon: Tv },
-    { name: 'HALL OF FAME', path: '/hall-of-fame', icon: Award },
-    { name: 'RULES', path: '/rules', icon: Shield },
   ];
 
   const isActive = (path: string) => {
@@ -131,26 +111,17 @@ export const Navbar: React.FC<NavbarProps> = ({ isLiveConnected }) => {
           <nav className="hidden lg:flex items-center space-x-1">
             {navLinks.map((link) => {
               const active = isActive(link.path);
-              const isLiveItem = link.name === 'LIVE';
               return (
                 <Link
                   key={link.name}
                   to={link.path}
                   className={`px-3.5 py-2 font-display text-base tracking-wider transition-all duration-150 relative flex items-center space-x-1.5 ${
-                    isLiveItem && isStreamLive
-                      ? 'text-[#F8FAFC] font-bold'
-                      : active
-                        ? 'text-amber-300 font-bold'
-                        : 'text-neutral-400 hover:text-white'
+                    active
+                      ? 'text-amber-300 font-bold'
+                      : 'text-neutral-400 hover:text-white'
                   }`}
                 >
                   <span>{link.name}</span>
-                  {isLiveItem && isStreamLive && (
-                    <span className="flex items-center space-x-1 px-1.5 py-0.5 rounded bg-brand-red text-white text-[10px] font-mono font-bold tracking-widest uppercase shadow-glow-red animate-pulse">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white inline-block animate-ping" />
-                      <span>NOW</span>
-                    </span>
-                  )}
                   {active && (
                     <span className={`absolute bottom-0 left-3.5 right-3.5 h-[2px] nav-active-bar ${activeBar}`} />
                   )}
@@ -159,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isLiveConnected }) => {
             })}
           </nav>
 
-          {/* Right: Last PC-to-Server Sync + Live Feed + Legends Tribute */}
+          {/* Right: Last PC-to-Server Sync */}
           <div className="hidden sm:flex items-center space-x-2.5">
             {/* Last PC to Server Sync Time Widget */}
             <div
@@ -180,15 +151,6 @@ export const Navbar: React.FC<NavbarProps> = ({ isLiveConnected }) => {
                 </span>
               </div>
             </div>
-
-            {/* Commemorative Tribute Badge */}
-            <Link
-              to="/hall-of-fame"
-              className="hidden xl:flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full border border-amber-400/40 bg-gradient-to-r from-amber-950/60 to-black hover:border-amber-400 text-[11px] font-mono font-bold tracking-wider text-amber-300 shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all cursor-pointer group select-none"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400 group-hover:rotate-12 transition-transform" />
-              <span className="text-white uppercase tracking-widest group-hover:text-amber-300 transition-colors">HALL OF FAME</span>
-            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -210,32 +172,21 @@ export const Navbar: React.FC<NavbarProps> = ({ isLiveConnected }) => {
           {navLinks.map((link) => {
             const Icon = link.icon;
             const active = isActive(link.path);
-            const isLiveItem = link.name === 'LIVE';
             return (
               <Link
                 key={link.name}
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-4 py-3 rounded-md font-display text-lg tracking-wider ${
-                  isLiveItem && isStreamLive && !active
-                    ? 'bg-brand-red/20 border border-brand-red text-white'
-                    : active
-                      ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
-                      : 'text-neutral-300 hover:bg-neutral-900 hover:text-white'
+                  active
+                    ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
+                    : 'text-neutral-300 hover:bg-neutral-900 hover:text-white'
                 }`}
               >
                 <div className="flex items-center space-x-3">
-                  <Icon className={`w-5 h-5 ${
-                    isLiveItem && isStreamLive ? 'text-brand-red animate-pulse' : active ? 'text-amber-400' : 'text-neutral-400'
-                  }`} />
+                  <Icon className={`w-5 h-5 ${active ? 'text-amber-400' : 'text-neutral-400'}`} />
                   <span>{link.name}</span>
                 </div>
-                {isLiveItem && isStreamLive && (
-                  <span className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-brand-red text-white text-xs font-mono font-bold tracking-wider animate-pulse shadow-glow-red">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white inline-block animate-ping" />
-                    <span>LIVE NOW</span>
-                  </span>
-                )}
               </Link>
             );
           })}

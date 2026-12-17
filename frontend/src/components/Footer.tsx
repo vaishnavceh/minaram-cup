@@ -69,27 +69,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/standings" className="text-neutral-400 hover:text-amber-300 transition-colors">
-                  Group Stage Standings
-                </Link>
-              </li>
-              <li>
-                <Link to="/bracket" className="text-neutral-400 hover:text-amber-300 transition-colors">
-                  Championship Knockout Bracket
-                </Link>
-              </li>
-              <li>
-                <Link to="/teams" className="text-neutral-400 hover:text-amber-300 transition-colors">
-                  Registered Teams & Managers
-                </Link>
-              </li>
-              <li>
-                <Link to="/hall-of-fame" className="text-amber-400 font-semibold hover:text-amber-300 transition-colors flex items-center space-x-1">
-                  <span>★ Football Hall of Fame (400+ Legends)</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/rules" className="text-neutral-400 hover:text-amber-300 transition-colors">
-                  Official Tournament Rules
+                  Team Rankings & Standings
                 </Link>
               </li>
             </ul>
